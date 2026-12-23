@@ -1,0 +1,22 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "api": 1,
+  "state": "State.qml",
+  "items": [
+    { "kind": "island", "island": "right", "name": "OpenRouter", "source": "Widget.qml", "panel": "Credits" },
+    { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "keys": true }
+  ],
+  "tools": [
+    {
+      "name": "get",
+      "title": "OpenRouter: Credit left",
+      "source": "tools/Get.qml",
+      "description": "The OpenRouter account's credit left in US dollars, credits purchased and used, spending today and this month, and the models that cost most this month.",
+      "inputSchema": { "type": "object", "properties": {} },
+      "annotations": { "readOnlyHint": true },
+      "keywords": ["OpenRouter", "残高", "クレジット", "残り", "使用額", "料金", "モデル", "credit", "balance", "spending", "cost", "usage", "remaining"],
+      "timeoutMs": 40000
+    }
+  ]
+}
