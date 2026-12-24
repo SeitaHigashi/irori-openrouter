@@ -3,6 +3,10 @@
   "name": "OpenRouter",
   "api": 1,
   "state": "State.qml",
+  "settings": [
+    {"type": "secret", "label": "API key", "hint": "A management key. Kept in the keyring"},
+    {"type": "number", "key": "warnAt", "label": "Warn at", "hint": "A balance at or below this turns red", "min": 0, "step": 1, "unit": "$", "default": 5}
+  ],
   "items": [
     { "kind": "island", "island": "right", "name": "OpenRouter", "source": "Widget.qml", "panel": "Credits" },
     { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "keys": true }

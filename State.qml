@@ -34,8 +34,6 @@ QtObject {
 
   property int pending: 0
   readonly property bool busy: pending > 0 || keyLookup.running
-  property bool settingsOpen: false
-  property string notice: ""       // result of saving a key, shown in the settings
 
   function usd(v) {
     if (v > 0 && v < 0.005) return "<$0.01";
@@ -87,31 +85,14 @@ QtObject {
     printErrors: false
   }
 
-  // The key goes over stdin, never on a command line.
-  function saveKey(k) {
-    k = (k || "").trim();
-    if (!k || keySave.running) return;
-    keySave.value = k;
-    keySave.running = true;
-  }
-  property Process keySave: Process {
-    property string value: ""
-    command: ["sh", "-c", "secret-tool store --label='irori OpenRouter' service irori-openrouter"]
-    stdinEnabled: true
-    onStarted: { write(value); stdinEnabled = false; }
-    onExited: code => {
-      stdinEnabled = true;
-      const k = value;
-      value = "";
-      if (code !== 0) { s.notice = "No keyring (Secret Service). Put the key in ~/.config/irori/openrouter-key instead."; return; }
-      s.notice = "Saved in the keyring.";
-      s.gen++;
-      s.pending = 0;
-      s.key = k;
-      s.hasData = s.hasSpend = false;
-      s.error = s.spendError = "";
-      s.refresh(undefined, true);
-    }
+  // irori Settings saved or forgot the key: read it again.
+  function secretChanged() {
+    gen++;
+    pending = 0;
+    key = "";
+    hasData = hasSpend = false;
+    error = spendError = "";
+    refresh(undefined, true);
   }
 
   // ---- HTTP ----
