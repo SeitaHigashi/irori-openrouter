@@ -5,13 +5,13 @@ credit is left, and where it went.
 
 - **Right island:** a wallet and the balance in US dollars. It turns red at or below $5 (adjustable). A click opens the panel.
 - **Panel:** the balance with credits purchased and used, spending today and this month, and the three models that
-  cost most this month. Days and months start at local midnight. The gear sets the key and the warning level.
+  cost most this month. Days and months start at local midnight. The gear opens its page in irori Settings (irori 0.20 or later), which sets the key and the warning level.
 
 All numbers are for the whole account, not per workspace or key.
 
 ## API key
 
-Type a key in the panel's gear › API key. It is saved in your keyring through the Secret Service (`secret-tool`,
+Type a key on its page in irori Settings (the panel's gear, or Settings › Plugins) › API key. It is saved in your keyring through the Secret Service (`secret-tool`,
 attribute `service irori-openrouter`), never in settings.json. You can also store it yourself:
 
 ```sh
