@@ -32,9 +32,10 @@ Column {
     id: ib
     property int code
     property bool usable: true
+    property string tip
     signal clicked()
-    width: 28; height: 28; radius: 8
-    color: root.t.ink(hover.containsMouse ? 0.09 : 0.05)
+    width: 28; height: 28; radius: root.t.radiusSm ?? 8
+    color: root.t.ink(hover.containsMouse && !root.api.feedback ? 0.09 : 0.05)
     opacity: usable ? 1 : 0.4
     Text {
       anchors.centerIn: parent
@@ -42,7 +43,8 @@ Column {
       font.family: root.t.mono; font.pixelSize: root.t.iconMd; color: root.t.fg
     }
     MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-      onClicked: if (ib.usable) ib.clicked() }
+      onClicked: if (ib.usable) ib.clicked()
+      Component.onCompleted: if (root.api.feedback) root.api.feedback(hover, { tip: ib.tip }) }
   }
   // ---- Header ----
   Item {
@@ -56,6 +58,7 @@ Column {
     IconButton {
       anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       code: 0xF0493   // cog
+      tip: "Settings"
       onClicked: root.api.openSettings()
     }
   }
@@ -108,7 +111,7 @@ Column {
           required property var modelData
           width: (tiles.width - tiles.spacing) / 2
           height: tileCol.implicitHeight + 16
-          radius: 10
+          radius: root.t.radiusMd ?? 10
           color: root.t.ink(0.05)
           Column {
             id: tileCol
@@ -181,6 +184,7 @@ Column {
     IconButton {
       anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       code: 0xF0450   // refresh
+      tip: "Refresh"
       usable: !(root.st?.busy ?? false)
       onClicked: root.st.refresh(undefined, true)
     }
