@@ -14,58 +14,58 @@ from urllib.parse import parse_qs, urlparse
 
 MODELS = [("anthropic/claude-sonnet-5.6", 4.10), ("google/gemini-3-flash-preview", 2.35), ("openai/gpt-4o", "1.12"), ("x/other", 0.85)]
 
-# usage: daily / weekly / monthly / lifetime credits in USD
+# Virtual workspaces, keys and amounts; usage: daily / weekly / monthly / lifetime credits in USD
 WORKSPACES = [
     {
-        "id": "550e8400-e29b-41d4-a716-446655440001", "name": "OpenCode", "slug": "open-code",
+        "id": "ws-alpha", "name": "Alpha", "slug": "alpha",
         "budget": ("weekly", 5.0), "nil_budget": False,
         "usage": {"daily": 0.43, "weekly": 2.10, "monthly": 12.6, "lifetime": 34.2},
         "keys": [
-            {"name": "seita-nixos-baremetal", "limit": None, "limit_reset": None, "limit_remaining": None,
+            {"name": "alpha-laptop", "limit": None, "limit_reset": None, "limit_remaining": None,
              "usage": 0.116, "usage_daily": 0, "usage_weekly": 0.116, "usage_monthly": 0},
-            {"name": "seita-thinkpad", "limit": None, "limit_reset": None, "limit_remaining": None,
+            {"name": "alpha-desktop", "limit": None, "limit_reset": None, "limit_remaining": None,
              "usage": 2.234, "usage_daily": 0.429, "usage_weekly": 1.981, "usage_monthly": 0.429},
         ],
     },
     {
-        "id": "550e8400-e29b-41d4-a716-446655440002", "name": "Kiki", "slug": "kiki",
+        "id": "ws-beta", "name": "Beta", "slug": "beta",
         "budget": ("daily", 0.5), "nil_budget": False,
         "usage": {"daily": 0.01, "weekly": 0.12, "monthly": 0.3, "lifetime": 0.45},
         "keys": [
-            {"name": "Benzaiten", "limit": 2, "limit_reset": None, "limit_remaining": 1.99,
+            {"name": "beta-limited", "limit": 2, "limit_reset": None, "limit_remaining": 1.99,
              "usage": 0.01, "usage_daily": 0, "usage_weekly": 0, "usage_monthly": 0},
-            {"name": "Ebisu", "limit": None, "limit_reset": None, "limit_remaining": None,
+            {"name": "beta-unlimited", "limit": None, "limit_reset": None, "limit_remaining": None,
              "usage": 0.44, "usage_daily": 0.005, "usage_weekly": 0.118, "usage_monthly": 0.005},
         ],
     },
     {
-        "id": "550e8400-e29b-41d4-a716-446655440003", "name": "Irori", "slug": "irori",
+        "id": "ws-gamma", "name": "Gamma", "slug": "gamma",
         "budget": ("daily", 1.0), "nil_budget": False,
         "usage": {"daily": 0.01, "weekly": 1.68, "monthly": 0.01, "lifetime": 2.6},
         "keys": [
-            {"name": "seita-thinkpad", "limit": 1, "limit_reset": "daily", "limit_remaining": 0.9927,
+            {"name": "gamma-daily", "limit": 1, "limit_reset": "daily", "limit_remaining": 0.9927,
              "usage": 2.6, "usage_daily": 0.0073, "usage_weekly": 1.68, "usage_monthly": 0.0073},
         ],
     },
     {
-        "id": "550e8400-e29b-41d4-a716-446655440004", "name": "HermesAgent", "slug": "hermes-agent",
+        "id": "ws-delta", "name": "Delta", "slug": "delta",
         "budget": ("weekly", 5.0), "nil_budget": False,
         "usage": {"daily": 0, "weekly": 0.56, "monthly": 0.56, "lifetime": 0.56},
         "keys": [
-            {"name": "HermesAgent", "limit": None, "limit_reset": None, "limit_remaining": None,
+            {"name": "delta-agent", "limit": None, "limit_reset": None, "limit_remaining": None,
              "usage": 0.56, "usage_daily": 0, "usage_weekly": 0.56, "usage_monthly": 0},
         ],
     },
     {
-        "id": "550e8400-e29b-41d4-a716-446655440005", "name": "Default Workspace", "slug": "default",
+        "id": "ws-default", "name": "Default Workspace", "slug": "default",
         "budget": ("weekly", 5.0), "nil_budget": False,
         "usage": {"daily": 0, "weekly": 0.001, "monthly": 0.0014, "lifetime": 0.0014},
         "keys": [
-            {"name": "Free", "limit": 1, "limit_reset": None, "limit_remaining": 1,
+            {"name": "trial", "limit": 1, "limit_reset": None, "limit_remaining": 1,
              "usage": 0, "usage_daily": 0, "usage_weekly": 0, "usage_monthly": 0},
-            {"name": "Default key", "limit": 100, "limit_reset": None, "limit_remaining": 100,
+            {"name": "master", "limit": 100, "limit_reset": None, "limit_remaining": 100,
              "usage": 0, "usage_daily": 0, "usage_weekly": 0, "usage_monthly": 0},
-            {"name": "Realtime Playground", "limit": None, "limit_reset": None, "limit_remaining": None,
+            {"name": "playground", "limit": None, "limit_reset": None, "limit_remaining": None,
              "usage": 0, "usage_daily": 0, "usage_weekly": 0, "usage_monthly": 0},
         ],
     },
@@ -158,12 +158,12 @@ class H(BaseHTTPRequestHandler):
             data = []
             for k in w["keys"]:
                 data.append({
-                    "name": k["name"], "label": "sk-or-v1-...mock", "limit": k["limit"],
+                    "name": k["name"], "label": "mock-key-" + k["name"], "limit": k["limit"],
                     "limit_reset": k["limit_reset"], "limit_remaining": k["limit_remaining"],
                     "include_byok_in_limit": False, "usage": k["usage"], "usage_daily": k["usage_daily"],
                     "usage_weekly": k["usage_weekly"], "usage_monthly": k["usage_monthly"],
                     "byok_usage": 0, "byok_usage_daily": 0, "byok_usage_weekly": 0, "byok_usage_monthly": 0,
-                    "disabled": False, "expires_at": None, "workspace_id": w["id"], "hash": "h-" + k["name"],
+                    "disabled": False, "expires_at": None, "workspace_id": w["id"], "hash": "hash-" + k["name"],
                     "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z",
                     "last_used_at": None, "creator_user_id": None, "external_user": None, "tags": []
                 })
