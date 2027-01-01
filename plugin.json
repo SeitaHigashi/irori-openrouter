@@ -9,17 +9,17 @@
   ],
   "items": [
     { "kind": "island", "island": "right", "name": "OpenRouter", "source": "Widget.qml", "panel": "Credits" },
-    { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "size": "1x4", "keys": true }
+    { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "size": "1x7", "keys": true }
   ],
   "tools": [
     {
       "name": "get",
       "title": "OpenRouter: Credit left",
       "source": "tools/Get.qml",
-      "description": "The OpenRouter account's credit left in US dollars, credits purchased and used, spending today and this month, and the models that cost most this month.",
+      "description": "The OpenRouter account's credit left in US dollars, credits purchased and used, spending today and this month, the models that cost most this month, and for each workspace its budget limit and current spending (with the limits on its API keys).",
       "inputSchema": { "type": "object", "properties": {} },
       "annotations": { "readOnlyHint": true },
-      "keywords": ["OpenRouter", "残高", "クレジット", "残り", "使用額", "料金", "モデル", "credit", "balance", "spending", "cost", "usage", "remaining"],
+      "keywords": ["OpenRouter", "残高", "クレジット", "残り", "使用額", "料金", "モデル", "ワークスペース", "予算", "上限", "キー", "credit", "balance", "spending", "cost", "usage", "remaining", "workspace", "budget", "limit", "key"],
       "timeoutMs": 40000
     }
   ]
