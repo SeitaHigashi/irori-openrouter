@@ -4,10 +4,17 @@ A plugin for [irori](https://github.com/SeitaHigashi/irori) that shows how much 
 credit is left, and where it went.
 
 - **Right island:** a wallet and the balance in US dollars. It turns red at or below $5 (adjustable). A click opens the panel.
-- **Panel:** the balance with credits purchased and used, spending today and this month, and the three models that
-  cost most this month. Days and months start at local midnight. The gear opens its page in irori Settings (irori 0.20 or later), which sets the key and the warning level.
+- **Panel:** the balance with credits purchased and used, spending today and this month, each workspace with its
+  budget limit and current spend (and the spend limit on each of its keys), and the three models that cost most
+  this month. Account spending uses local midnight. Workspace budgets and key limits reset on OpenRouter's UTC
+  windows (daily at 00:00 UTC, weekly on Monday, monthly on the 1st), so they can differ from Today / This month;
+  a lifetime budget counts the larger of its keys' all-time usage and the past year of analytics (OpenRouter's
+  analytics stops at 367 days). The gear opens its page in irori Settings (irori 0.20 or later), which sets the
+  key and the warning level.
 
-All numbers are for the whole account, not per workspace or key.
+Balance, spending and models cover the whole account. Workspaces, their budgets and per-key limits need a
+management key (an organization management key to list every workspace); an ordinary API key shows the balance
+alone, if OpenRouter lets it read that.
 
 Needs irori 0.41 or later (panel sizes on the widget grid).
 
@@ -22,9 +29,10 @@ secret-tool store --label "irori OpenRouter" service irori-openrouter
 
 Without a Secret Service, the plugin reads `~/.config/irori/openrouter-key` (`chmod 600` it).
 
-A **management key** (OpenRouter's settings › Management keys) is recommended: spending and models need one. It can't call
-models, but it can create and delete your API keys, so keep it safe. With an ordinary API key the panel shows the
-balance alone, if OpenRouter lets that key read it.
+A **management key** (OpenRouter's settings › Management keys) is recommended: spending, models, workspaces and
+key limits need one, and listing workspaces needs an organization management key. It can't call models, but it
+can create and delete your API keys, so keep it safe. With an ordinary API key the panel shows the balance alone,
+if OpenRouter lets that key read it.
 
 ## AI tools
 
@@ -33,13 +41,13 @@ irori's MCP server is on). It only reads, so it runs without asking (Settings �
 
 | Tool | Does |
 |---|---|
-| `openrouter.get` | Credit left, purchased and used; spending today and this month; top models this month |
+| `openrouter.get` | Credit left, purchased and used; spending today and this month; top models this month; each workspace's budget limit, current spend and key limits |
 
 ## Power
 
 Nothing runs while the island is hidden. The balance is read when the element comes on screen (at most every
-5 minutes), when the panel opens (at most every 60 seconds) and when you press refresh; spending and models only in
-the last two cases.
+5 minutes), when the panel opens (at most every 60 seconds) and when you press refresh; spending, models,
+workspaces and their keys only in the last two cases.
 
 ## Install
 
