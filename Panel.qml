@@ -1,14 +1,14 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 
-// The OpenRouter panel under the right island: balance, spending today / this month, the three models that cost
-// most this month. The gear opens its page in irori Settings (key, warning level). It exists only while open.
+// The OpenRouter panel under the right island (widget grid 1x4): balance, spending today / this month, the three
+// models that cost most this month. The gear opens its page in irori Settings (key, warning level). It exists only
+// while open. The host gives it the widget's width and height; the content sits at the top.
 Column {
   id: root
   required property var api
   readonly property var st: api.state
   readonly property var t: api.theme
-  width: 340
   spacing: 14
 
   function check() { if (api.active) st?.refresh(60 * 1000, true); }

@@ -9,6 +9,8 @@ credit is left, and where it went.
 
 All numbers are for the whole account, not per workspace or key.
 
+Needs irori 0.41 or later (panel sizes on the widget grid).
+
 ## API key
 
 Type a key on its page in irori Settings (the panel's gear, or Settings › Plugins) › API key. It is saved in your keyring through the Secret Service (`secret-tool`,
