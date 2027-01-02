@@ -78,6 +78,17 @@ It still starts off: switch it on in Settings › Plugins.
 ## Testing
 
 `tools/mock-api.py` is a fake OpenRouter API; its header says how to point the plugin at it.
+Inside the dev VM, use `http://10.0.2.2:8788` to reach the mock running on the host.
+
+## Develop
+
+```sh
+nix develop
+qsdev up              # VM with this checkout at ~/.config/irori/plugins/openrouter
+qsdev enable openrouter # first boot / fresh guest disk
+qsdev reload          # after editing QML (9p does not forward inotify)
+plugin-lint           # irori's plugin components check + qmllint syntax check
+```
 
 ## License
 
