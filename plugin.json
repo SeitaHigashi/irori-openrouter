@@ -9,7 +9,7 @@
   ],
   "items": [
     { "kind": "island", "island": "right", "name": "OpenRouter", "source": "Widget.qml", "panel": "Credits" },
-    { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "size": "1x7", "keys": true }
+    { "kind": "panel", "island": "right", "name": "Credits", "source": "Panel.qml", "size": "1x7", "minSize": "1x4", "maxSize": "2x8", "keys": true }
   ],
   "tools": [
     {
